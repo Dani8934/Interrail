@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class UpdatePriceRequest extends FormRequest
 {
@@ -12,7 +13,7 @@ class UpdatePriceRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -23,7 +24,10 @@ class UpdatePriceRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'pass_id' => ['sometimes', 'required', 'integer', 'exists:passes,id'],
+            'class' => ['sometimes', 'required', 'integer', Rule::in([1, 2])],
+            'age_group' => ['sometimes', 'required', 'string', Rule::in(['adult', 'senior', 'youth', 'twin'])],
+            'price' => ['sometimes', 'required', 'numeric', 'min:0'],
         ];
     }
 }

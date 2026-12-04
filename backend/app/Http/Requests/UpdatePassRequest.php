@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class UpdatePassRequest extends FormRequest
 {
@@ -12,7 +13,7 @@ class UpdatePassRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -23,7 +24,10 @@ class UpdatePassRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'destination_id' => ['sometimes', 'required', 'integer', 'exists:destinations,id'],
+            'type' => ['sometimes', 'required', 'string', Rule::in(['flexi', 'continuous'])],
+            'travel_days' => ['sometimes', 'required', 'integer', 'min:1'],
+            'valid_months' => ['sometimes', 'nullable', 'integer', 'min:1'],
         ];
     }
 }
