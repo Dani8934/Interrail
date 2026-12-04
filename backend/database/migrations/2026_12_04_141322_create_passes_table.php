@@ -13,7 +13,10 @@ return new class extends Migration
     {
         Schema::create('passes', function (Blueprint $table) {
             $table->id();
-            $table->timestamps();
+            $table->foreignId('destination_id')->constrained()->onDelete('cascade');
+            $table->enum('type', ['flexi', 'continuous']);
+            $table->unsignedSmallInteger('travel_days');
+            $table->unsignedTinyInteger('valid_months')->nullable();
         });
     }
 

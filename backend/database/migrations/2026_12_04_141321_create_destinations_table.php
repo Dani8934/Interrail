@@ -13,7 +13,11 @@ return new class extends Migration
     {
         Schema::create('destinations', function (Blueprint $table) {
             $table->id();
-            $table->timestamps();
+            $table->string('name', 60);
+            $table->string('flag_path')->nullable();
+            $table->char('price_category', 1)->nullable();
+            $table->text('description');
+            $table->string('image_path')->nullable();
         });
     }
 

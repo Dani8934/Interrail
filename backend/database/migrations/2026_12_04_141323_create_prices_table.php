@@ -13,7 +13,10 @@ return new class extends Migration
     {
         Schema::create('prices', function (Blueprint $table) {
             $table->id();
-            $table->timestamps();
+            $table->foreignId('pass_id')->constrained()->onDelete('cascade');
+            $table->unsignedTinyInteger('class');
+            $table->enum('age_group', ['adult', 'senior', 'youth', 'twin']);
+            $table->decimal('price', 8, 2);
         });
     }
 
