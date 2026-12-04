@@ -14,6 +14,14 @@ class DestinationResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        return parent::toArray($request);
+        return [
+            'id' => $this->id,
+            'name' => $this->name,
+            'flag_path' => $this->flag_path,
+            'price_category' => $this->price_category,
+            'description' => $this->description,
+            'image_path' => $this->image_path,
+            'passes' => PassResource::collection($this->whenLoaded('passes')),
+        ];
     }
 }

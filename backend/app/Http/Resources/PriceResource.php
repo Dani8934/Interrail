@@ -14,6 +14,12 @@ class PriceResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        return parent::toArray($request);
+        return [
+            'id' => $this->id,
+            'class' => $this->class,
+            'age_group' => $this->age_group,
+            'price' => $this->price,
+            'pass' => new PassResource($this->whenLoaded('pass'))
+        ];
     }
 }

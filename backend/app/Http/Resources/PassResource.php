@@ -14,6 +14,13 @@ class PassResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        return parent::toArray($request);
+        return [
+            'id' => $this->id,
+            'type' => $this->type,
+            'travel_days' => $this->travel_days,
+            'valid_months' => $this->valid_months,
+            'destination' => new DestinationResource($this->whenLoaded('destination')),
+            'prices' => PriceResource::collection($this->whenLoaded('prices')),      
+        ];    
     }
 }
