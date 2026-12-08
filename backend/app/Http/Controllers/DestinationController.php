@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreDestinationRequest;
 use App\Http\Requests\UpdateDestinationRequest;
+use App\Http\Resources\DestinationResource;
 use App\Models\Destination;
 
 class DestinationController extends Controller
@@ -13,7 +14,7 @@ class DestinationController extends Controller
      */
     public function index()
     {
-        //
+        return DestinationResource::collection(Destination::with('passes')->get());
     }
 
     /**
@@ -21,7 +22,8 @@ class DestinationController extends Controller
      */
     public function store(StoreDestinationRequest $request)
     {
-        //
+        $destination = Destination::create($request->validated());
+        return new DestinationResource($destination->load('passes'));
     }
 
     /**
@@ -29,7 +31,7 @@ class DestinationController extends Controller
      */
     public function show(Destination $destination)
     {
-        //
+        return new DestinationResource($destination->load('passes'));
     }
 
     /**
@@ -37,7 +39,8 @@ class DestinationController extends Controller
      */
     public function update(UpdateDestinationRequest $request, Destination $destination)
     {
-        //
+        $destination->update($request->validated());
+        return new DestinationResource($destination->load('passes'));
     }
 
     /**
@@ -45,6 +48,9 @@ class DestinationController extends Controller
      */
     public function destroy(Destination $destination)
     {
-        //
+        if($destination->delete()){
+            return response()->noContent();
+        }
+        abort(500);
     }
 }
